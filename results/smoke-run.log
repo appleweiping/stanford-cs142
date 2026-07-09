@@ -1,0 +1,143 @@
+
+=== Seeded database ===
+{
+  "users": 5,
+  "photos": 6,
+  "comments": 8,
+  "activities": 19
+}
+
+=== Server listening ===
+http://127.0.0.1:52228
+
+=== GET /api ===
+{
+  "app": "CS142 PhotoApp",
+  "status": "ok",
+  "time": "2026-07-09T02:13:19.485Z"
+}
+
+=== GET /user/list (anonymous -> 401) ===
+{
+  "status": 401,
+  "body": {
+    "error": "Unauthorized: you must be logged in."
+  }
+}
+
+=== POST /admin/login ===
+{
+  "status": 200,
+  "body": {
+    "_id": "6a4f03bfeb67e2df5ce23312",
+    "first_name": "Ava",
+    "last_name": "Nakamura",
+    "location": "Kyoto, Japan",
+    "description": "Landscape photographer chasing morning fog.",
+    "occupation": "Photojournalist",
+    "login_name": "ava"
+  }
+}
+
+=== GET /user/list ===
+[
+  {
+    "_id": "6a4f03bfeb67e2df5ce23312",
+    "first_name": "Ava",
+    "last_name": "Nakamura",
+    "login_name": "ava"
+  },
+  {
+    "_id": "6a4f03bfeb67e2df5ce23313",
+    "first_name": "Malik",
+    "last_name": "Okonkwo",
+    "login_name": "malik"
+
+=== GET /user/:id (Sofia) ===
+{
+  "_id": "6a4f03bfeb67e2df5ce23314",
+  "first_name": "Sofia",
+  "last_name": "Ramirez",
+  "location": "Medellín, Colombia",
+  "description": "Botanist who photographs what she grows.",
+  "occupation": "Botanist",
+  "login_name": "sofia"
+}
+
+=== GET /photosOfUser/:id (Ava) ===
+[
+  {
+    "_id": "6a4f03bfeb67e2df5ce2331b",
+    "user_id": "6a4f03bfeb67e2df5ce23312",
+    "file_name": "placeholder-1.svg",
+    "date_time": "2024-03-11T08:05:00.000Z",
+    "comments": [
+      {
+        "_id": "6a4f03bfeb67e2df5ce2331c",
+        "comment": "That fog is unreal. Where was this?",
+        "date_time": "2024-03-11T08:05:00.000Z",
+        "user": {
+
+=== POST /photos/new ===
+{
+  "status": 200,
+  "body": {
+    "_id": "6a4f03c0eb67e2df5ce23346",
+    "user_id": "6a4f03bfeb67e2df5ce23312",
+    "file_name": "photo-1783563200053-130402131.png",
+    "date_time": "2026-07-09T02:13:20.062Z",
+    "comments": []
+  }
+}
+
+=== GET /images/:file (uploaded) ===
+{
+  "status": 200,
+  "bytes": 70
+}
+
+=== POST /commentsOfPhoto/:id ===
+{
+  "status": 200,
+  "body": {
+    "_id": "6a4f03c0eb67e2df5ce2334f",
+    "comment": "Smoke-test says hello! 🌿",
+    "date_time": "2026-07-09T02:13:20.168Z",
+    "user": {
+      "_id": "6a4f03bfeb67e2df5ce23312",
+      "first_name": "Ava",
+      "last_name": "Nakamura"
+    }
+  }
+
+=== GET /admin/activities ===
+[
+  {
+    "_id": "6a4f03c0eb67e2df5ce23351",
+    "type": "comment",
+    "date_time": "2026-07-09T02:13:20.212Z",
+    "file_name": "placeholder-4.svg",
+    "photo_id": "6a4f03bfeb67e2df5ce23323",
+    "user": {
+      "_id": "6a4f03bfeb67e2df5ce23312",
+      "first_name": "Ava",
+      "last_name": "Nakamura"
+    }
+
+=== POST /admin/logout ===
+{
+  "status": 200,
+  "body": {
+    "ok": true
+  }
+}
+
+=== GET /user/list (after logout -> 401) ===
+{
+  "status": 401,
+  "body": {
+    "error": "Unauthorized: you must be logged in."
+  }
+}
+
+Wrote evidence to D:\Project\web\stanford-cs142\results\smoke.json and smoke.log

@@ -1,0 +1,39 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/Project/web/stanford-cs142/frontend[39m
+
+[90mstderr[2m | src/__tests__/UserList.test.jsx[2m > [22m[2m<UserList />[2m > [22m[2mrenders every user returned by the API
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/__tests__/UserList.test.jsx[2m > [22m<UserList />[2m > [22mrenders every user returned by the API[33m 422[2mms[22m[39m
+ [32m✓[39m src/__tests__/UserList.test.jsx[2m > [22m<UserList />[2m > [22mshows an error message if the API call fails
+[90mstderr[2m | src/__tests__/UserDetail.test.jsx[2m > [22m[2m<UserDetail />[2m > [22m[2mrenders the profile fields for the fetched user
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/__tests__/Activities.test.jsx[2m > [22m[2m<Activities />[2m > [22m[2mrenders the recent activity feed with human-readable labels
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/__tests__/UserDetail.test.jsx[2m > [22m<UserDetail />[2m > [22mrenders the profile fields for the fetched user[33m 531[2mms[22m[39m
+ [32m✓[39m src/__tests__/Activities.test.jsx[2m > [22m<Activities />[2m > [22mrenders the recent activity feed with human-readable labels[33m 341[2mms[22m[39m
+[90mstderr[2m | src/__tests__/LoginRegister.test.jsx[2m > [22m[2m<LoginRegister />[2m > [22m[2msubmitting the login form calls the login API with the entered credentials
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/__tests__/UserPhotos.test.jsx[2m > [22m[2m<UserPhotos />[2m > [22m[2mrenders photos, their existing comments and the owner name
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/__tests__/UserPhotos.test.jsx[2m > [22m<UserPhotos />[2m > [22mrenders photos, their existing comments and the owner name[33m 312[2mms[22m[39m
+ [32m✓[39m src/__tests__/LoginRegister.test.jsx[2m > [22m<LoginRegister />[2m > [22msubmitting the login form calls the login API with the entered credentials[33m 1473[2mms[22m[39m
+ [32m✓[39m src/__tests__/UserPhotos.test.jsx[2m > [22m<UserPhotos />[2m > [22mposting a comment calls the API and shows the new comment[33m 1998[2mms[22m[39m
+ [32m✓[39m src/__tests__/LoginRegister.test.jsx[2m > [22m<LoginRegister />[2m > [22ma failed login shows an error message[33m 1398[2mms[22m[39m
+ [32m✓[39m src/__tests__/LoginRegister.test.jsx[2m > [22m<LoginRegister />[2m > [22mregistration rejects mismatched passwords without calling the API[33m 3702[2mms[22m[39m
+ [32m✓[39m src/__tests__/LoginRegister.test.jsx[2m > [22m<LoginRegister />[2m > [22ma valid registration calls the register API and switches to the login tab[33m 2857[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 10:11:11
+[2m   Duration [22m 46.47s[2m (transform 1.09s, setup 9.33s, collect 66.37s, tests 13.12s, environment 80.84s, prepare 6.04s)[22m
+

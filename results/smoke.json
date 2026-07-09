@@ -1,0 +1,264 @@
+[
+  {
+    "step": "Seeded database",
+    "data": {
+      "users": 5,
+      "photos": 6,
+      "comments": 8,
+      "activities": 19
+    }
+  },
+  {
+    "step": "Server listening",
+    "data": "http://127.0.0.1:52228"
+  },
+  {
+    "step": "GET /api",
+    "data": {
+      "app": "CS142 PhotoApp",
+      "status": "ok",
+      "time": "2026-07-09T02:13:19.485Z"
+    }
+  },
+  {
+    "step": "GET /user/list (anonymous -> 401)",
+    "data": {
+      "status": 401,
+      "body": {
+        "error": "Unauthorized: you must be logged in."
+      }
+    }
+  },
+  {
+    "step": "POST /admin/login",
+    "data": {
+      "status": 200,
+      "body": {
+        "_id": "6a4f03bfeb67e2df5ce23312",
+        "first_name": "Ava",
+        "last_name": "Nakamura",
+        "location": "Kyoto, Japan",
+        "description": "Landscape photographer chasing morning fog.",
+        "occupation": "Photojournalist",
+        "login_name": "ava"
+      }
+    }
+  },
+  {
+    "step": "GET /user/list",
+    "data": [
+      {
+        "_id": "6a4f03bfeb67e2df5ce23312",
+        "first_name": "Ava",
+        "last_name": "Nakamura",
+        "login_name": "ava"
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce23313",
+        "first_name": "Malik",
+        "last_name": "Okonkwo",
+        "login_name": "malik"
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce23314",
+        "first_name": "Sofia",
+        "last_name": "Ramirez",
+        "login_name": "sofia"
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce23315",
+        "first_name": "Noah",
+        "last_name": "Fitzgerald",
+        "login_name": "noah"
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce23316",
+        "first_name": "Lena",
+        "last_name": "Petrova",
+        "login_name": "lena"
+      }
+    ]
+  },
+  {
+    "step": "GET /user/:id (Sofia)",
+    "data": {
+      "_id": "6a4f03bfeb67e2df5ce23314",
+      "first_name": "Sofia",
+      "last_name": "Ramirez",
+      "location": "Medellín, Colombia",
+      "description": "Botanist who photographs what she grows.",
+      "occupation": "Botanist",
+      "login_name": "sofia"
+    }
+  },
+  {
+    "step": "GET /photosOfUser/:id (Ava)",
+    "data": [
+      {
+        "_id": "6a4f03bfeb67e2df5ce2331b",
+        "user_id": "6a4f03bfeb67e2df5ce23312",
+        "file_name": "placeholder-1.svg",
+        "date_time": "2024-03-11T08:05:00.000Z",
+        "comments": [
+          {
+            "_id": "6a4f03bfeb67e2df5ce2331c",
+            "comment": "That fog is unreal. Where was this?",
+            "date_time": "2024-03-11T08:05:00.000Z",
+            "user": {
+              "_id": "6a4f03bfeb67e2df5ce23313",
+              "first_name": "Malik",
+              "last_name": "Okonkwo"
+            }
+          },
+          {
+            "_id": "6a4f03bfeb67e2df5ce2331d",
+            "comment": "The color grading is perfect.",
+            "date_time": "2024-03-11T08:05:00.000Z",
+            "user": {
+              "_id": "6a4f03bfeb67e2df5ce23314",
+              "first_name": "Sofia",
+              "last_name": "Ramirez"
+            }
+          }
+        ]
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce2331e",
+        "user_id": "6a4f03bfeb67e2df5ce23312",
+        "file_name": "placeholder-2.svg",
+        "date_time": "2024-03-14T17:42:00.000Z",
+        "comments": [
+          {
+            "_id": "6a4f03bfeb67e2df5ce2331f",
+            "comment": "Love the leading lines here.",
+            "date_time": "2024-03-14T17:42:00.000Z",
+            "user": {
+              "_id": "6a4f03bfeb67e2df5ce23316",
+              "first_name": "Lena",
+              "last_name": "Petrova"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "step": "POST /photos/new",
+    "data": {
+      "status": 200,
+      "body": {
+        "_id": "6a4f03c0eb67e2df5ce23346",
+        "user_id": "6a4f03bfeb67e2df5ce23312",
+        "file_name": "photo-1783563200053-130402131.png",
+        "date_time": "2026-07-09T02:13:20.062Z",
+        "comments": []
+      }
+    }
+  },
+  {
+    "step": "GET /images/:file (uploaded)",
+    "data": {
+      "status": 200,
+      "bytes": 70
+    }
+  },
+  {
+    "step": "POST /commentsOfPhoto/:id",
+    "data": {
+      "status": 200,
+      "body": {
+        "_id": "6a4f03c0eb67e2df5ce2334f",
+        "comment": "Smoke-test says hello! 🌿",
+        "date_time": "2026-07-09T02:13:20.168Z",
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23312",
+          "first_name": "Ava",
+          "last_name": "Nakamura"
+        }
+      }
+    }
+  },
+  {
+    "step": "GET /admin/activities",
+    "data": [
+      {
+        "_id": "6a4f03c0eb67e2df5ce23351",
+        "type": "comment",
+        "date_time": "2026-07-09T02:13:20.212Z",
+        "file_name": "placeholder-4.svg",
+        "photo_id": "6a4f03bfeb67e2df5ce23323",
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23312",
+          "first_name": "Ava",
+          "last_name": "Nakamura"
+        }
+      },
+      {
+        "_id": "6a4f03c0eb67e2df5ce23348",
+        "type": "photo_upload",
+        "date_time": "2026-07-09T02:13:20.072Z",
+        "file_name": "photo-1783563200053-130402131.png",
+        "photo_id": "6a4f03c0eb67e2df5ce23346",
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23312",
+          "first_name": "Ava",
+          "last_name": "Nakamura"
+        }
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce2333f",
+        "type": "login",
+        "date_time": "2026-07-09T02:13:19.870Z",
+        "file_name": null,
+        "photo_id": null,
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23312",
+          "first_name": "Ava",
+          "last_name": "Nakamura"
+        }
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce2332e",
+        "type": "register",
+        "date_time": "2026-07-09T02:13:19.174Z",
+        "file_name": null,
+        "photo_id": null,
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23316",
+          "first_name": "Lena",
+          "last_name": "Petrova"
+        }
+      },
+      {
+        "_id": "6a4f03bfeb67e2df5ce2332d",
+        "type": "register",
+        "date_time": "2026-07-09T02:13:19.174Z",
+        "file_name": null,
+        "photo_id": null,
+        "user": {
+          "_id": "6a4f03bfeb67e2df5ce23315",
+          "first_name": "Noah",
+          "last_name": "Fitzgerald"
+        }
+      }
+    ]
+  },
+  {
+    "step": "POST /admin/logout",
+    "data": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "step": "GET /user/list (after logout -> 401)",
+    "data": {
+      "status": 401,
+      "body": {
+        "error": "Unauthorized: you must be logged in."
+      }
+    }
+  }
+]

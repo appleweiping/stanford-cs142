@@ -1,0 +1,53 @@
+PASS __tests__/photo.test.js (28.91 s)
+  photos of a user
+    √ GET /photosOfUser/:id returns photos with populated comment authors (1368 ms)
+    √ GET /photosOfUser/:id requires login (762 ms)
+  uploading a photo
+    √ POST /photos/new stores the file and creates a photo owned by the session user (1073 ms)
+    √ POST /photos/new rejects a non-image upload (1407 ms)
+    √ POST /photos/new requires login (1321 ms)
+  commenting on a photo
+    √ POST /commentsOfPhoto/:id appends a comment authored by the session user (1338 ms)
+    √ POST /commentsOfPhoto/:id rejects an empty comment (1470 ms)
+
+PASS __tests__/auth.test.js (19.215 s)
+  authentication & sessions
+    √ login with valid credentials returns the user and sets a session (1345 ms)
+    √ login with wrong password is rejected with 400 (1219 ms)
+    √ login with unknown user is rejected with 400 (923 ms)
+    √ protected endpoints reject anonymous requests with 401 (999 ms)
+    √ logout destroys the session (1211 ms)
+    √ /admin/session reports the current user, or 401 when logged out (1275 ms)
+    √ login records a login activity (1202 ms)
+
+PASS __tests__/user.test.js (15.19 s)
+  user list & detail
+    √ GET /user/list returns id + names for all seeded users (799 ms)
+    √ GET /user/:id returns a full profile (641 ms)
+    √ GET /user/:id with an invalid id returns 400 (702 ms)
+    √ GET /user/:id for a missing user returns 404 (690 ms)
+  user registration
+    √ POST /user creates a new user that can then log in (1011 ms)
+    √ POST /user rejects a duplicate login_name (845 ms)
+    √ POST /user rejects missing required fields (669 ms)
+
+PASS __tests__/activity.test.js (12.716 s)
+  activity feed
+    √ GET /admin/activities returns the five most recent activities, newest first (962 ms)
+    √ a fresh upload appears at the top of the feed with its file name (801 ms)
+    √ the activities feed requires login (589 ms)
+
+PASS __tests__/password.test.js
+  password hashing (salted scrypt)
+    √ makePasswordEntry returns a random salt and a hex digest (212 ms)
+    √ doesPasswordMatch accepts the correct password (214 ms)
+    √ doesPasswordMatch rejects the wrong password (306 ms)
+    √ doesPasswordMatch is defensive against bad input (100 ms)
+
+Test Suites: 5 passed, 5 total
+Tests:       28 passed, 28 total
+Snapshots:   0 total
+Time:        77.686 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+BACKEND_TEST_EXIT=0
